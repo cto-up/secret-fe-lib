@@ -313,7 +313,7 @@ async function save() {
   try {
     // Shared secret-lib endpoint (POST /admin-api/v1/secret/secrets)
     // — single source of truth, module-agnostic. The former
-    // aiemployee-local route is gone.
+    // agent-local route is gone.
     await SecretService.createSecret({
       name: newSecret.value.name.trim(),
       value: newSecret.value.value,
@@ -324,9 +324,10 @@ async function save() {
     await fetchSecrets();
     emit("update:modelValue", created);
     cancelCreate();
-  } catch (e: any) {
+  } catch (err) {
+    const e = err as { body?: { message?: string }; message?: string };
     createError.value =
-      e?.body?.message || e?.message || "Failed to create secret";
+      e.body?.message || e.message || "Failed to create secret";
   } finally {
     saving.value = false;
   }
@@ -355,9 +356,10 @@ async function generate() {
     await fetchSecrets();
     emit("update:modelValue", createdName);
     creating.value = false;
-  } catch (e: any) {
+  } catch (err) {
+    const e = err as { body?: { message?: string }; message?: string };
     createError.value =
-      e?.body?.message || e?.message || "Failed to generate secret";
+      e.body?.message || e.message || "Failed to generate secret";
   } finally {
     saving.value = false;
   }
