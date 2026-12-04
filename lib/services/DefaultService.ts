@@ -5,6 +5,7 @@
 import type { CreateSecretRequest } from '../models/CreateSecretRequest';
 import type { GeneratedSecret } from '../models/GeneratedSecret';
 import type { GenerateSecretRequest } from '../models/GenerateSecretRequest';
+import type { ReplaceSecretValueRequest } from '../models/ReplaceSecretValueRequest';
 import type { Secret } from '../models/Secret';
 import type { SecretStatus } from '../models/SecretStatus';
 import type { CancelablePromise } from 'core-fe-lib/openapi/core/core/CancelablePromise';
@@ -147,6 +148,42 @@ export class DefaultService {
                 401: `Unauthorized`,
                 403: `Forbidden`,
                 404: `Not found`,
+                500: `Internal server error`,
+            },
+        });
+    }
+    /**
+     * Give an active secret a new value. The old value is revoked and the new
+     * one stored under the same name, connector type and description in one
+     * transaction, so whatever looks the secret up by name finds the old value
+     * or the new one, never neither. The secret gets a new id.
+     *
+     * Only a secret of the caller's own organization; a platform secret
+     * takes a SUPER_ADMIN. Requires ADMIN or above.
+     *
+     * @param id Secret ID
+     * @param requestBody
+     * @returns Secret The new active secret
+     * @throws ApiError
+     */
+    public static replaceSecretValue(
+        id: string,
+        requestBody: ReplaceSecretValueRequest,
+    ): CancelablePromise<Secret> {
+        return __request(OpenAPI, {
+            method: 'PUT',
+            url: '/admin-api/v1/secret/secrets/{id}/value',
+            path: {
+                'id': id,
+            },
+            body: requestBody,
+            mediaType: 'application/json',
+            errors: {
+                400: `The value is empty`,
+                401: `Unauthorized`,
+                403: `Forbidden`,
+                404: `Not found in the caller's organization`,
+                409: `The secret is no longer active, or was replaced meanwhile`,
                 500: `Internal server error`,
             },
         });

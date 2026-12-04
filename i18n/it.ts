@@ -44,6 +44,59 @@ export default {
     notion: "Notion",
     other: "Altro",
   },
+  replace: {
+    action: "Sostituisci il valore",
+    title: "Sostituisci il valore",
+    usedBy: "Usato da:",
+    unused:
+      "Nessuna connessione lo usa. Uno strumento di un agente, un flusso o un fornitore di IA può comunque cercarlo per nome.",
+    newValue: "Nuovo valore",
+    show: "Mostra",
+    hide: "Nascondi",
+    hint: {
+      typedWithScheme:
+        "Inviato esattamente come lo scrivi. Includi la prima parola, per esempio: {scheme} abc123. Il valore attuale inizia con {scheme}.",
+      typedNoScheme:
+        "Inviato esattamente come lo scrivi. Il valore attuale non ha una prima parola come Bearer.",
+      keyAlone: "Incolla solo la chiave. È inviata in {header}.",
+      bearerAdded: "Incolla solo il token. Bearer lo aggiungiamo noi.",
+      basic: "Incolla solo la password o il token API.",
+      asCurrent: "Scrivilo come è stato scritto il valore attuale.",
+      startsWith: "Inizia con {scheme}.",
+    },
+    fix: {
+      usuallyStarts: "Di solito inizia con {scheme}.",
+      weAdd: "{scheme} lo aggiungiamo noi.",
+      keyAlone: "{header} di solito contiene solo la chiave.",
+      add: "Aggiungi {scheme}",
+      remove: "Togli {scheme}",
+    },
+    testAndReplace: "Prova e sostituisci",
+    replace: "Sostituisci",
+    again: "Riprova",
+    anyway: "Sostituisci comunque",
+    close: "Chiudi",
+    untestable: "Non si può provare qui. Dopo, esegui qualcosa che lo usa.",
+    refused: "{name} ha rifiutato questo valore: {reason}",
+    stillInUse: "Il vecchio valore è ancora in uso.",
+    trimmed: "Abbiamo tolto spazi o ritorni a capo attorno al valore.",
+    done: "Sostituito. Non c'è altro da cambiare: il nome è lo stesso.",
+    accepted: "{name} lo ha accettato.",
+    notRights:
+      "Questo verifica che la chiave sia accettata, non che cosa può fare.",
+    runSomething: "Non è stato provato. Esegui qualcosa che lo usa.",
+    changed:
+      "Questo segreto è stato sostituito o revocato nel frattempo. Chiudi questa finestra e guarda l'elenco.",
+    failed: "Non sostituito. {reason}",
+    blocked: {
+      oauth:
+        "Questo valore è scritto da un accesso. Ricollegalo in Connessioni.",
+      owned:
+        "Appartiene a una persona o a un team. Solo loro possono cambiarlo, dove l'hanno collegato.",
+      elsewhere:
+        "Questo segreto non è attivo in questa organizzazione. Se appartiene a un'altra, apri Segreti lì.",
+    },
+  },
   picker: {
     loading: "Caricamento…",
     createCta: "Crea nuovo segreto",

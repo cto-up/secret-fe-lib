@@ -44,6 +44,58 @@ export default {
     notion: "Notion",
     other: "Otro",
   },
+  replace: {
+    action: "Reemplazar el valor",
+    title: "Reemplazar el valor",
+    usedBy: "Usado por:",
+    unused:
+      "Ninguna conexión lo usa. Una herramienta de agente, un flujo o un proveedor de IA aún puede buscarlo por su nombre.",
+    newValue: "Nuevo valor",
+    show: "Mostrar",
+    hide: "Ocultar",
+    hint: {
+      typedWithScheme:
+        "Se envía tal como lo escribe. Incluya la primera palabra, por ejemplo: {scheme} abc123. El valor actual empieza por {scheme}.",
+      typedNoScheme:
+        "Se envía tal como lo escribe. El valor actual no tiene una primera palabra como Bearer.",
+      keyAlone: "Pegue solo la clave. Se envía en {header}.",
+      bearerAdded: "Pegue solo el token. Nosotros añadimos Bearer.",
+      basic: "Pegue solo la contraseña o el token de API.",
+      asCurrent: "Escríbalo como se escribió el valor actual.",
+      startsWith: "Empieza por {scheme}.",
+    },
+    fix: {
+      usuallyStarts: "Normalmente empieza por {scheme}.",
+      weAdd: "Nosotros añadimos {scheme}.",
+      keyAlone: "{header} normalmente lleva solo la clave.",
+      add: "Añadir {scheme}",
+      remove: "Quitar {scheme}",
+    },
+    testAndReplace: "Probar y reemplazar",
+    replace: "Reemplazar",
+    again: "Reintentar",
+    anyway: "Reemplazar de todos modos",
+    close: "Cerrar",
+    untestable: "No se puede probar aquí. Después, ejecute algo que lo use.",
+    refused: "{name} rechazó este valor: {reason}",
+    stillInUse: "El valor anterior sigue en uso.",
+    trimmed: "Hemos quitado espacios o saltos de línea alrededor del valor.",
+    done: "Reemplazado. No hay nada más que cambiar: el nombre es el mismo.",
+    accepted: "{name} lo aceptó.",
+    notRights: "Esto comprueba que la clave se acepta, no lo que puede hacer.",
+    runSomething: "No se ha probado. Ejecute algo que lo use.",
+    changed:
+      "Este secreto se reemplazó o revocó mientras tanto. Cierre esta ventana y mire la lista.",
+    failed: "No se ha reemplazado. {reason}",
+    blocked: {
+      oauth:
+        "Este valor lo escribe un inicio de sesión. Vuelva a conectarlo en Conexiones.",
+      owned:
+        "Pertenece a una persona o a un equipo. Solo ellos pueden cambiarlo, donde lo conectaron.",
+      elsewhere:
+        "Este secreto no está activo en esta organización. Si pertenece a otra, abra Secretos allí.",
+    },
+  },
   picker: {
     loading: "Cargando…",
     createCta: "Crear nuevo secreto",

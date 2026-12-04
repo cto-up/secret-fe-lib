@@ -1,7 +1,11 @@
 import { type Component } from "vue";
 import { type RouteRecordRaw } from "vue-router";
+import type { SecretUsage } from "./value-hints";
 
-export function secretRoutes(MainLayout: Component): RouteRecordRaw {
+export function secretRoutes(
+  MainLayout: Component,
+  usage: SecretUsage = {}
+): RouteRecordRaw {
   return {
     path: "/admin/secrets",
     component: MainLayout,
@@ -15,6 +19,7 @@ export function secretRoutes(MainLayout: Component): RouteRecordRaw {
             path: "",
             name: "admin-secrets",
             component: () => import("./components/SecretsAdminPage.vue"),
+            props: () => usage,
             meta: { requiresAuth: true, adminOnly: true },
           },
         ],

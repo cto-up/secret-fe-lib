@@ -35,9 +35,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "core-fe-lib/components-shadcn/ui/dialog";
+import ReplaceSecretDialog from "./ReplaceSecretDialog.vue";
+import type { SecretUsage } from "../value-hints";
 import { useToast } from "core-fe-lib/components-shadcn/ui/toast/use-toast";
 import { useDialog } from "core-fe-lib/components-shadcn/composables/useDialog";
 import {
+  KeyRound,
   Loader2,
   Plus,
   RefreshCw,
@@ -49,7 +52,7 @@ import {
 /**
  * Tenant-wide secret administration. Lists every secret the caller's
  * tenant owns (filtered by connector_type), and lets admins create,
- * revoke and delete. Backed by the shared secret-lib endpoints under
+ * replace the value of, revoke and delete. Backed by the shared secret-lib endpoints under
  * /admin-api/v1/secret/secrets — consumed module-agnostically via
  * `secret-fe-lib`.
  *
@@ -58,6 +61,8 @@ import {
  * prompt when the inline CareSecretPicker was opened inside a
  * parent Dialog.
  */
+
+const props = defineProps<SecretUsage>();
 
 const { t } = useI18n();
 const { toast } = useToast();
@@ -161,6 +166,8 @@ async function submitCreate() {
     creating.value = false;
   }
 }
+
+const replacing = ref<Secret | null>(null);
 
 // --- Row-level actions ---------------------------------------------
 async function onRevoke(s: Secret) {
@@ -314,7 +321,18 @@ onMounted(fetchSecrets);
               <TableCell class="text-xs text-muted-foreground">
                 {{ formatDate(s.updated_at) }}
               </TableCell>
-              <TableCell class="text-right space-x-1">
+              <TableCell class="text-right space-x-1 whitespace-nowrap">
+                <Button
+                  v-if="s.status === 'active'"
+                  variant="ghost"
+                  size="icon"
+                  class="h-7 w-7"
+                  :title="$t('secret.replace.action')"
+                  :aria-label="`${$t('secret.replace.action')}: ${s.name}`"
+                  @click="replacing = s"
+                >
+                  <KeyRound class="h-3.5 w-3.5" />
+                </Button>
                 <Button
                   v-if="s.status === 'active'"
                   variant="ghost"
@@ -340,6 +358,13 @@ onMounted(fetchSecrets);
         </Table>
       </CardContent>
     </Card>
+
+    <ReplaceSecretDialog
+      :secret="replacing"
+      :usage="props"
+      @close="replacing = null"
+      @replaced="fetchSecrets"
+    />
 
     <!-- Create dialog. Standalone (no parent Dialog) so the AAL2
          verification prompt, when triggered by the POST, layers on

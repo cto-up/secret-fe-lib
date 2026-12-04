@@ -44,6 +44,57 @@ export default {
     notion: "Notion",
     other: "Outro",
   },
+  replace: {
+    action: "Substituir o valor",
+    title: "Substituir o valor",
+    usedBy: "Usado por:",
+    unused:
+      "Nenhuma conexão o usa. Uma ferramenta de agente, um fluxo ou um provedor de IA ainda pode procurá-lo pelo nome.",
+    newValue: "Novo valor",
+    show: "Mostrar",
+    hide: "Ocultar",
+    hint: {
+      typedWithScheme:
+        "Enviado exatamente como você digita. Inclua a primeira palavra, por exemplo: {scheme} abc123. O valor atual começa com {scheme}.",
+      typedNoScheme:
+        "Enviado exatamente como você digita. O valor atual não tem uma primeira palavra como Bearer.",
+      keyAlone: "Cole só a chave. Ela é enviada em {header}.",
+      bearerAdded: "Cole só o token. Nós adicionamos Bearer.",
+      basic: "Cole só a senha ou o token de API.",
+      asCurrent: "Digite-o como o valor atual foi escrito.",
+      startsWith: "Ele começa com {scheme}.",
+    },
+    fix: {
+      usuallyStarts: "Normalmente começa com {scheme}.",
+      weAdd: "Nós mesmos adicionamos {scheme}.",
+      keyAlone: "{header} normalmente leva só a chave.",
+      add: "Adicionar {scheme}",
+      remove: "Remover {scheme}",
+    },
+    testAndReplace: "Testar e substituir",
+    replace: "Substituir",
+    again: "Tentar de novo",
+    anyway: "Substituir mesmo assim",
+    close: "Fechar",
+    untestable: "Não dá para testar aqui. Depois, execute algo que o use.",
+    refused: "{name} recusou este valor: {reason}",
+    stillInUse: "O valor antigo continua em uso.",
+    trimmed: "Removemos espaços ou quebras de linha em volta do valor.",
+    done: "Substituído. Nada mais a mudar: o nome é o mesmo.",
+    accepted: "{name} aceitou.",
+    notRights: "Isto verifica se a chave é aceita, não o que ela pode fazer.",
+    runSomething: "Não foi testado. Execute algo que o use.",
+    changed:
+      "Este segredo foi substituído ou revogado enquanto isso. Feche esta janela e veja a lista.",
+    failed: "Não substituído. {reason}",
+    blocked: {
+      oauth: "Este valor é escrito por um login. Reconecte-o em Conexões.",
+      owned:
+        "Pertence a uma pessoa ou a uma equipe. Só elas podem mudá-lo, onde o conectaram.",
+      elsewhere:
+        "Este segredo não está ativo nesta organização. Se pertence a outra, abra Segredos lá.",
+    },
+  },
   picker: {
     loading: "A carregar…",
     createCta: "Criar novo segredo",

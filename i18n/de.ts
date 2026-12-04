@@ -44,6 +44,62 @@ export default {
     notion: "Notion",
     other: "Sonstige",
   },
+  replace: {
+    action: "Wert ersetzen",
+    title: "Wert ersetzen",
+    usedBy: "Verwendet von:",
+    unused:
+      "Keine Verbindung verwendet es. Ein Agenten-Werkzeug, ein Workflow oder ein KI-Anbieter kann es trotzdem über den Namen abrufen.",
+    newValue: "Neuer Wert",
+    show: "Anzeigen",
+    hide: "Verbergen",
+    hint: {
+      typedWithScheme:
+        "Wird genau so gesendet, wie Sie ihn eingeben. Mit dem ersten Wort, zum Beispiel: {scheme} abc123. Der aktuelle Wert beginnt mit {scheme}.",
+      typedNoScheme:
+        "Wird genau so gesendet, wie Sie ihn eingeben. Der aktuelle Wert hat kein erstes Wort wie Bearer.",
+      keyAlone: "Nur den Schlüssel einfügen. Er wird in {header} gesendet.",
+      bearerAdded: "Nur das Token einfügen. Bearer fügen wir hinzu.",
+      basic: "Nur das Passwort oder API-Token einfügen.",
+      asCurrent:
+        "Geben Sie ihn so ein, wie der aktuelle Wert geschrieben wurde.",
+      startsWith: "Er beginnt mit {scheme}.",
+    },
+    fix: {
+      usuallyStarts: "Normalerweise beginnt er mit {scheme}.",
+      weAdd: "{scheme} fügen wir selbst hinzu.",
+      keyAlone: "{header} enthält normalerweise nur den Schlüssel.",
+      add: "{scheme} hinzufügen",
+      remove: "{scheme} entfernen",
+    },
+    testAndReplace: "Testen und ersetzen",
+    replace: "Ersetzen",
+    again: "Erneut versuchen",
+    anyway: "Trotzdem ersetzen",
+    close: "Schließen",
+    untestable:
+      "Hier lässt er sich nicht testen. Führen Sie danach etwas aus, das ihn verwendet.",
+    refused: "{name} hat diesen Wert abgelehnt: {reason}",
+    stillInUse: "Der alte Wert wird weiter verwendet.",
+    trimmed: "Wir haben Leerzeichen oder Zeilenumbrüche um den Wert entfernt.",
+    done: "Ersetzt. Sonst ist nichts zu ändern: Der Name ist derselbe.",
+    accepted: "{name} hat ihn akzeptiert.",
+    notRights:
+      "Geprüft wird, ob der Schlüssel akzeptiert wird, nicht, was er darf.",
+    runSomething:
+      "Er wurde nicht getestet. Führen Sie etwas aus, das ihn verwendet.",
+    changed:
+      "Dieses Secret wurde inzwischen ersetzt oder widerrufen. Schließen Sie das Fenster und sehen Sie in die Liste.",
+    failed: "Nicht ersetzt. {reason}",
+    blocked: {
+      oauth:
+        "Diesen Wert schreibt eine Anmeldung. Verbinden Sie sie unter Verbindungen neu.",
+      owned:
+        "Dieses Secret gehört einer Person oder einem Team. Nur sie können es ändern, dort, wo sie es verbunden haben.",
+      elsewhere:
+        "Dieses Secret ist in dieser Organisation nicht aktiv. Gehört es zu einer anderen, öffnen Sie Secrets dort.",
+    },
+  },
   picker: {
     loading: "Wird geladen…",
     createCta: "Neues Secret erstellen",

@@ -10,6 +10,7 @@ export type { OpenAPIConfig } from 'core-fe-lib/openapi/core/core/OpenAPI';
 export type { CreateSecretRequest } from './models/CreateSecretRequest';
 export type { GeneratedSecret } from './models/GeneratedSecret';
 export type { GenerateSecretRequest } from './models/GenerateSecretRequest';
+export type { ReplaceSecretValueRequest } from './models/ReplaceSecretValueRequest';
 export type { Secret } from './models/Secret';
 export { SecretStatus } from './models/SecretStatus';
 

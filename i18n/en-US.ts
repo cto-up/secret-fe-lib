@@ -43,6 +43,60 @@ export default {
     notion: "Notion",
     other: "Other",
   },
+  replace: {
+    action: "Replace value",
+    title: "Replace value",
+    usedBy: "Used by:",
+    unused:
+      "No connection uses it. An agent tool, a workflow or an AI provider may still look it up by name.",
+    newValue: "New value",
+    show: "Show",
+    hide: "Hide",
+    hint: {
+      typedWithScheme:
+        "Sent exactly as you type it. Include the first word, for example: {scheme} abc123. The current value starts with {scheme}.",
+      typedNoScheme:
+        "Sent exactly as you type it. The current value has no first word such as Bearer.",
+      keyAlone: "Paste the key alone. It is sent in {header}.",
+      bearerAdded: "Paste the token alone. We add Bearer.",
+      basic: "Paste the password or API token alone.",
+      asCurrent: "Type it the way the current value was written.",
+      startsWith: "It starts with {scheme}.",
+    },
+    fix: {
+      usuallyStarts: "This usually starts with {scheme}.",
+      weAdd: "We add {scheme} ourselves.",
+      keyAlone: "{header} usually takes the key alone.",
+      add: "Add {scheme}",
+      remove: "Remove {scheme}",
+    },
+    testAndReplace: "Test and replace",
+    replace: "Replace",
+    again: "Try again",
+    anyway: "Replace anyway",
+    close: "Close",
+    untestable:
+      "This can't be tested here. Run something that uses it afterwards.",
+    refused: "{name} refused this value: {reason}",
+    stillInUse: "The old value is still in use.",
+    trimmed: "We removed spaces or line breaks around the value.",
+    done: "Replaced. Nothing else to change: the name is the same.",
+    accepted: "{name} accepted it.",
+    notRights:
+      "This checks that the key is accepted, not what it is allowed to do.",
+    runSomething: "It was not tested. Run something that uses it.",
+    changed:
+      "This secret was replaced or revoked meanwhile. Close this window and look at the list.",
+    failed: "Not replaced. {reason}",
+    blocked: {
+      oauth:
+        "A sign-in writes this value. Reconnect it in Connections instead.",
+      owned:
+        "This belongs to one person or one team. Only they can change it, where they connected it.",
+      elsewhere:
+        "This secret is not active in this organization. If it belongs to another one, open Secrets there.",
+    },
+  },
   picker: {
     loading: "Loading…",
     createCta: "Create new secret",
