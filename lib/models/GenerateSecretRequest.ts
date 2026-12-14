@@ -21,7 +21,7 @@ export type GenerateSecretRequest = {
     connector_type: string;
     description?: string | null;
     /**
-     * Number of random bytes to mint before hex-encoding (default 32 → 64 hex chars). Capped at 128.
+     * Number of random bytes to mint before hex-encoding (default 32 → 64 hex chars). 400 outside 16 to 128.
      */
     length_bytes?: number;
 };

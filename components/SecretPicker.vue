@@ -128,6 +128,7 @@
         <Input
           id="new-secret-name"
           v-model="newSecret.name"
+          :maxlength="128"
           :placeholder="`e.g. ${connectorType}-prod`"
         />
       </div>
@@ -170,7 +171,11 @@
         <Label for="new-secret-desc">
           {{ t("secret.picker.descriptionLabel") }}
         </Label>
-        <Input id="new-secret-desc" v-model="newSecret.description" />
+        <Input
+          id="new-secret-desc"
+          v-model="newSecret.description"
+          :maxlength="500"
+        />
       </div>
 
       <div v-if="createError" class="text-sm text-error">
@@ -205,6 +210,7 @@
 import { computed, onMounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { DefaultService as SecretService, type Secret } from "../lib";
+import { allSecrets } from "../all-secrets";
 import { Button } from "core-fe-lib/components-shadcn/ui/button";
 import { Input } from "core-fe-lib/components-shadcn/ui/input";
 import { Label } from "core-fe-lib/components-shadcn/ui/label";
@@ -259,11 +265,7 @@ const canCreate = computed(
 async function fetchSecrets() {
   loading.value = true;
   try {
-    const list = await SecretService.listSecrets(
-      undefined,
-      props.connectorType
-    );
-    secrets.value = (list as Secret[]) ?? [];
+    secrets.value = await allSecrets(props.connectorType);
   } catch {
     secrets.value = [];
   } finally {

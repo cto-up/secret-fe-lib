@@ -35,6 +35,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "core-fe-lib/components-shadcn/ui/dialog";
+import { allSecrets } from "../all-secrets";
 import ReplaceSecretDialog from "./ReplaceSecretDialog.vue";
 import type { SecretUsage } from "../value-hints";
 import { useToast } from "core-fe-lib/components-shadcn/ui/toast/use-toast";
@@ -100,8 +101,7 @@ async function fetchSecrets() {
     // the middleware. SUPER_ADMIN could explicitly filter another
     // tenant via tenant_id, but the UI doesn't surface that lever —
     // this page is scoped to "my tenant's secrets".
-    const list = await SecretService.listSecrets();
-    secrets.value = (list as Secret[]) ?? [];
+    secrets.value = await allSecrets();
   } catch (e) {
     toast({
       variant: "destructive",
@@ -388,6 +388,7 @@ onMounted(fetchSecrets);
             <Input
               id="secret-name"
               v-model="newSecret.name"
+              :maxlength="128"
               class="font-mono text-xs"
               autocomplete="off"
               :placeholder="newSecret.connector_type"
@@ -401,6 +402,7 @@ onMounted(fetchSecrets);
             <Input
               id="secret-connector"
               v-model="newSecret.connector_type"
+              :maxlength="128"
               class="font-mono text-xs"
               autocomplete="off"
             />
@@ -424,6 +426,7 @@ onMounted(fetchSecrets);
             <Input
               id="secret-description"
               v-model="newSecret.description"
+              :maxlength="500"
               :placeholder="$t('secret.descriptionPlaceholder')"
             />
           </div>
